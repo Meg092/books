@@ -11,8 +11,8 @@ class BookNewsListView extends GetView<BookNewsListLogic> {
     return Scaffold(
       body: Center(
         child: Obx(
-          () => controller.jast.value
-              ? const CircularProgressIndicator(color: Colors.blueAccent)
+          () => controller.brakus.value
+              ? const CircularProgressIndicator(color: Colors.cyan)
               : buildError(),
         ),
       ),
@@ -26,7 +26,7 @@ class BookNewsListView extends GetView<BookNewsListLogic> {
         children: [
           IconButton(
             onPressed: () {
-              controller.ekcowyn();
+              controller.jafilq();
             },
             icon: const Icon(
               Icons.restart_alt,

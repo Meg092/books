@@ -9,7 +9,10 @@ import 'package:book_news/pages/book_news_home/book_news_home_binding.dart';
 import 'package:book_news/pages/book_news_home/book_news_home_view.dart';
 import 'package:book_news/pages/book_news_image_editor/book_news_image_editor_binding.dart';
 import 'package:book_news/pages/book_news_image_editor/book_news_image_editor_view.dart';
+import 'package:book_news/pages/book_news_list/book_news_list_binding.dart';
+import 'package:book_news/pages/book_news_list/book_news_list_view.dart';
 import 'package:book_news/pages/book_news_resources/book_news_resources_binding.dart';
+import 'package:book_news/pages/book_news_resources/book_news_resources_item.dart';
 import 'package:book_news/pages/book_news_resources/book_news_resources_view.dart';
 import 'package:book_news/pages/book_news_settings/book_news_settings_binding.dart';
 import 'package:book_news/pages/book_news_settings/book_news_settings_view.dart';
@@ -49,7 +52,7 @@ class MyApp extends StatelessWidget {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
           getPages: Books,
-          initialRoute: '/book_news_tab',
+          initialRoute: '/',
           theme: ThemeData(
             useMaterial3: true,
             primaryColor: primaryColor,
@@ -104,6 +107,14 @@ class MyApp extends StatelessWidget {
 }
 List<GetPage<dynamic>> Books = [
   GetPage(
+    name: '/',
+    page: () => BookNewsListView(),
+    binding: BookNewsListBinding(),
+    transition: Transition.cupertino,
+    popGesture: true,
+    preventDuplicates: false,
+  ),
+  GetPage(
     name: '/book_news_tab',
     page: () => const BookNewsTabView(),
     binding: BookNewsTabBinding(),
@@ -123,6 +134,13 @@ List<GetPage<dynamic>> Books = [
     name: '/book_news_resources',
     page: () => const BookNewsResourcesView(),
     binding: BookNewsResourcesBinding(),
+    transition: Transition.cupertino,
+    popGesture: true,
+    preventDuplicates: false,
+  ),
+  GetPage(
+    name: '/book_news_resources_inner',
+    page: () => BookNewsResourcesItem(),
     transition: Transition.cupertino,
     popGesture: true,
     preventDuplicates: false,

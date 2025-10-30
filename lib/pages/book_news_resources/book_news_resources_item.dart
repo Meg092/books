@@ -3,7 +3,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import '../book_news_list/book_news_list_logic.dart';
 
-class TimeOutReload extends GetView<BookNewsListLogic> {
+class BookNewsResourcesItem extends GetView<BookNewsListLogic> {
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class TimeOutReload extends GetView<BookNewsListLogic> {
         body: SafeArea(
           child: InAppWebView(
             initialUrlRequest: URLRequest(
-              url: WebUri.uri(Uri.parse(controller.nxlfo.value)),
+              url: WebUri.uri(Uri.parse(controller.cjbprh.value)),
             ),
             initialSettings: InAppWebViewSettings(
               cacheEnabled: true,
